@@ -1,0 +1,6 @@
+{
+  "name": "Aprova10",
+  "description": "Aplicativo mobile-first de estudos para concursos com meta diária de 10 questões, banco híbrido com IA, simulados fiéis ao edital e gráfico de desempenho.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

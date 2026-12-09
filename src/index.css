@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --app-safe-top: max(32px, env(safe-area-inset-top, 0px));
+  --app-safe-bottom: max(0px, env(safe-area-inset-bottom, 0px));
+
+  /* Tema principal: Escuro Alto Contraste (#090D14 + #121824 + Verde Esmeralda) */
+  --bg-canvas: #090D14;
+  --bg-surface: #121824;
+  --bg-elevated: #1A2233;
+  --bg-input: #0D131E;
+  --border-hairline: #232D42;
+  --border-strong: #32405C;
+  --text-primary: #F3F6FC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #8FA1B8;
+  --accent: #10B981;
+  --accent-hover: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-fg: #04130D;
+  --chart-total: #334155;
+  --chart-correct: #10B981;
+  --warning: #F59E0B;
+  --warning-soft: rgba(245, 158, 11, 0.15);
+  --danger: #F43F5E;
+  --danger-soft: rgba(244, 63, 94, 0.14);
+}
+
+[data-theme="light"] {
+  --bg-canvas: #F4F7FA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EBF0F6;
+  --bg-input: #F8FAFC;
+  --border-hairline: #DCE3EC;
+  --border-strong: #B8C4D4;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #52627A;
+  --accent: #059669;
+  --accent-hover: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.11);
+  --accent-fg: #FFFFFF;
+  --chart-total: #CBD5E1;
+  --chart-correct: #059669;
+  --warning: #D97706;
+  --warning-soft: rgba(217, 119, 6, 0.12);
+  --danger: #E11D48;
+  --danger-soft: rgba(225, 29, 72, 0.11);
+}
+
+[data-theme="colorful"] {
+  --bg-canvas: #0D1025;
+  --bg-surface: #171B3A;
+  --bg-elevated: #222854;
+  --bg-input: #111530;
+  --border-hairline: #303970;
+  --border-strong: #46539C;
+  --text-primary: #F8FAFC;
+  --text-secondary: #E0E7FF;
+  --text-muted: #A5B4FC;
+  --accent: #14B8A6;
+  --accent-hover: #0D9488;
+  --accent-soft: rgba(20, 184, 166, 0.18);
+  --accent-fg: #041A18;
+  --chart-total: #6366F1;
+  --chart-correct: #F59E0B;
+  --warning: #FBBF24;
+  --warning-soft: rgba(251, 191, 36, 0.16);
+  --danger: #FB7185;
+  --danger-soft: rgba(251, 113, 133, 0.16);
+}
+
+html,
+body,
+#root {
+  overflow-x: clip;
+  max-width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Plus Jakarta Sans", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  text-wrap: balance;
+}
+
+.font-mono-nums {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Proteção Safe Area Android / WebView */
+.h-safe-top {
+  height: var(--app-safe-top);
+}
+
+.top-safe-top {
+  top: var(--app-safe-top);
+}
+
+.pt-safe-top {
+  padding-top: var(--app-safe-top);
+}
+
+.pb-safe-bottom {
+  padding-bottom: var(--app-safe-bottom);
+}
+
+/* Evita quebra de largura em inputs e controles dentro de flex */
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
